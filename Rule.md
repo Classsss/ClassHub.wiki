@@ -4,7 +4,7 @@
 이 Branch는 현재 배포 중인 웹페이지(및 호스팅 서버)의 기준이 됩니다.<br/>
 
 ### 🧰 hotfix
-'master' Branch에서 발생한 오류를 고치기 위한 Branch 입니다.
+'master' Branch에서 발생한 오류를 고치기 위한 Branch 입니다.<br/>
 평소엔 존재하지 않습니다.
 
 ### ✔️ release
