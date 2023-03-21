@@ -1,10 +1,10 @@
 Welcome to the ClassHub wiki!
 
 # Branches
-'master': 기본 Branch. 이 Branch를 기준으로 홈페이지가 배포 됩니다. 팀장만 Push할 수 있습니다.<br />
-'release': 홈페이지 배포 전 테스트를 위한 Branch<br />
-'hotfix': 현재 배포 중인 홈페이지('master')에서 발생한 오류를 해결하기 위한 Branch<br />
-'issue0-작업명': 기능을 개발하는 Branch 입니다. 기능 개발 완료 시 'release' Branch로 Merge 합니다.
+**'master'**: 기본 Branch. 이 Branch를 기준으로 홈페이지가 배포 됩니다. 팀장만 Push할 수 있습니다.<br />
+**'release'**: 홈페이지 배포 전 테스트를 위한 Branch<br />
+**'hotfix'**: 현재 배포 중인 홈페이지('master')에서 발생한 오류를 해결하기 위한 Branch<br />
+**'issue0-작업명'**: 기능을 개발하는 Branch 입니다. 기능 개발 완료 시 'release' Branch로 Merge 합니다.
 
 # Work Flow
 1. Issue를 통해 작업을 할당 받으면 새로운 Branch와 DraftPR이 생성 됩니다.
