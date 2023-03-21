@@ -3,12 +3,12 @@
 팀장만 Push 또는 Merge 할 수 있는 Branch 입니다.<br/>
 이 Branch는 현재 배포 중인 웹페이지(및 호스팅 서버)의 기준이 됩니다.<br/>
 
+### 🧰 hotfix
+'master' Branch에서 발생한 오류를 고치기 위한 Branch 입니다.
+
 ### ✔️ release
 Merge 하기 위해서는 PR이 필요한 Branch 입니다.<br/>
 여러 기능들이 개발된 뒤 통합되는 Branch 이며, 배포('master' Branch에 Merge) 전 테스트가 이루어집니다.<br/>
-
-### 🧰 hotfix
-'master' Branch에서 발생한 오류를 고치기 위한 Branch 입니다.
 
 ### ➕ issue-00-이슈제목
 작업이 할당되면 자동으로 생성되는 Branch 입니다. (a.k.a 작업 Branch)<br/>
