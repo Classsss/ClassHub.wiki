@@ -5,7 +5,7 @@
 
 ### 🧰 hotfix
 'master' Branch에서 발생한 오류를 고치기 위한 Branch 입니다.<br/>
-평소엔 존재하지 않습니다.
+평소엔 필요하지 않습니다.
 
 ### ✔️ release
 Merge 하기 위해서는 PR이 필요한 Branch 입니다.<br/>
