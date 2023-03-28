@@ -16,7 +16,7 @@ Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성
 
 (이거 JSON인가? Postman을 써서 응답을 보면 그냥 배열 형태로 받아오긴한다. 이걸 JSON으로 보내려면 좀 연구해야될듯)
 
-# RESTfulAPI에 PostgreSQL 연결
+# 서버 프로젝트의 RESTfulAPI에 PostgreSQL 연결
         [HttpGet]
         public IEnumerable<Feedback> Get()
         {
