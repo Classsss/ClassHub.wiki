@@ -65,6 +65,7 @@ Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성
         }
     }
 
+# 결과물
 ※PostgreSQL
 
 ![image](https://user-images.githubusercontent.com/87369656/228228888-5b62ba25-e60b-433e-a7fa-c2b6514605b8.png)
