@@ -1,4 +1,4 @@
-# Npgsql과 Dapper설치
+# 서버 프로젝트에 Npgsql과 Dapper설치
 
 VS2022 프로젝트 > NuGet패키지 관리자 > 찾아보기에서 **Npgsql**을 설치한다. (작성일 기준으로 7.0.2 버전이다.)
 
