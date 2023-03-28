@@ -8,6 +8,12 @@ Npgsql은 .NET 애플리케이션에서 PostgreSQL 데이터베이스에 액세�
 
 Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성하고 관리할 수 있도록 도와주는 라이브러리!
 
+# Shared 프로젝트에 데이터를 담을 클래스 만들기
+
+![image](https://user-images.githubusercontent.com/87369656/228223206-be3a47ac-dc96-410e-850c-0a7cd67189e7.png)
+
+이렇게 하여 RESTfulAPI에서 SELECT * FROM Feedback 쿼리를 실행하고 결과 데이터들을 받아 Feedback 클래스 객체에 넣어 Responce로 전달할 것이다. (이거 JSON인가? Postman을 쓰면 그냥 배열 형태로 받아오긴한다. 이 부분은 좀 연구해야될듯)
+
 # RESTfulAPI에 PostgreSQL 연결
         [HttpGet]
         public IEnumerable<Feedback> Get()
@@ -23,3 +29,34 @@ Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성
             return results;
         }
 
+
+# 클라이언트 프로젝트에 데이터를 받아 출력하기
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>피드백 코드</th>
+                <th>제출물 코드</th>
+                <th>GPT의 피드백</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.Id</td>
+                    <td>@forecast.Submission_id</td>
+                    <td>@forecast.Gpt_feedback</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @code {
+        private Feedback[]? forecasts;
+
+        protected override async Task OnInitializedAsync()
+        {
+            forecasts = await Http.GetFromJsonAsync<Feedback[]>("WeatherForecast");
+        }
+    }
