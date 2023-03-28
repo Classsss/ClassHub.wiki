@@ -12,7 +12,9 @@ Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성
 
 ![image](https://user-images.githubusercontent.com/87369656/228223206-be3a47ac-dc96-410e-850c-0a7cd67189e7.png)
 
-이렇게 하여 RESTfulAPI에서 SELECT * FROM Feedback 쿼리를 실행하고 결과 데이터들을 받아 Feedback 클래스 객체에 넣어 Responce로 전달할 것이다. (이거 JSON인가? Postman을 쓰면 그냥 배열 형태로 받아오긴한다. 이 부분은 좀 연구해야될듯)
+이렇게 하여 RESTfulAPI에서 SELECT * FROM Feedback 쿼리를 실행하고 결과 데이터들을 받아 Feedback 클래스 객체에 넣어 Responce로 전달할 것이다. 
+
+(이거 JSON인가? Postman을 써서 응답을 보면 그냥 배열 형태로 받아오긴한다. 이걸 JSON으로 보내려면 좀 연구해야될듯)
 
 # RESTfulAPI에 PostgreSQL 연결
         [HttpGet]
@@ -29,6 +31,8 @@ Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성
             return results;
         }
 
+
+연결에 대한 부분은 Npgsql이, 쿼리문을 만들고 실행하는 부분을 Dapper가 해준다.
 
 # 클라이언트 프로젝트에 데이터를 받아 출력하기
 
