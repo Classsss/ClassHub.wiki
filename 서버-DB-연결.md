@@ -64,3 +64,14 @@ Dapper는 .NET 개발자들이 데이터베이스 쿼리를 보다 쉽게 작성
             forecasts = await Http.GetFromJsonAsync<Feedback[]>("WeatherForecast");
         }
     }
+
+※PostgreSQL
+![image](https://user-images.githubusercontent.com/87369656/228228888-5b62ba25-e60b-433e-a7fa-c2b6514605b8.png)
+
+※Postman
+![image](https://user-images.githubusercontent.com/87369656/228228843-b4967b80-6007-4c8c-8461-23b2863fce3b.png)
+
+※Blazor 프론트 출력
+![image](https://user-images.githubusercontent.com/87369656/228228921-d3ea444b-8636-4eff-9049-cec6ac915753.png)
+
+
