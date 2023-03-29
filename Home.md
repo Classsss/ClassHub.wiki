@@ -1,4 +1,2 @@
-대략적인 프로젝트 아키텍처
-![image](https://user-images.githubusercontent.com/37506142/227483871-7eff2cdc-95f3-45bb-b5d1-608d40e5803a.png)
-
-* 상세한 기술을 포함하여 다듬는 것이 필요. (클라우드 배포를 고려한 CI/CD 구조도 함께 명시 필요)
+소프트웨어 아키텍처 예상도
+![image](https://user-images.githubusercontent.com/37506142/228491063-9a8a6c0e-7489-402b-ba5f-42bb1d7863ad.png)
