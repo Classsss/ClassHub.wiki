@@ -3,3 +3,6 @@
 
 ### ClassHub 호스팅 서버 주소
 classhub.azurewebsites.net
+
+### JudgeServer 주소 ###
+classhubjudge.azurewebsites.net
