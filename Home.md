@@ -6,3 +6,9 @@ classhub.azurewebsites.net
 
 ### JudgeServer 주소 ###
 classhubjudge.azurewebsites.net
+
+### SSO 인증 서버 주소
+classhubsso.azurewebsites.net
+
+### 학사정보 서비스 주소 ###
+academicinfo.azurewebsites.net
