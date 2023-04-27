@@ -51,11 +51,11 @@ Blazor의 Page렌더링은 App.razor에서 불러와진다. <CascadingAuthentica
 ![image](https://user-images.githubusercontent.com/87369656/234871491-743412db-c56b-41d7-aff7-992e3805a33d.png)
 
 
-아래와 같이 <AuthorizeView Roles="student"> 나 <AuthorizeView Roles="professor">태그를 이용해 해당 Roles에 해당하는 인증상태를 가진 클라이언트에게만 해당 내용들을 표시할 수 있다.
+아래와 같이 AuthorizeView Roles="student" 나 AuthorizeView Roles="professor"태그를 이용해 해당 Roles에 해당하는 인증상태를 가진 클라이언트에게만 해당 내용들을 표시할 수 있다.
 
 ![image](https://user-images.githubusercontent.com/87369656/234871894-3280cf69-402f-40ae-8bb1-d976fc5201d8.png)
 
-<Authorized>는 인증이 된 상태인지를 파악하는 것으로 <NotAuthorized> 는 반대의 경우에 해당한다.
+Authorized는 인증이 된 상태인지를 파악하는 것으로 NotAuthorized는 반대의 경우에 해당한다.
 
 이 태그들을 활용하면 내부의 컴포넌트나 태그들이 인증 상태에 따라 출력되는 페이지를 개발할 수 있다!
 (예를 들면 교수에게만 나타나는 버튼이나 페이지, 컴포넌트, 학생에게만 나타나는 질문 작성 버튼 등)
