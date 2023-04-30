@@ -8,5 +8,7 @@ classdb.postgres.database.azure.com
 ![image](https://user-images.githubusercontent.com/37506142/235353962-38f149f6-e6de-4281-9213-dbd6ba1d1e27.png)
 
 DB 관리자 사용자 정보
+
 이름 : byungmeo
+
 PW : Mju12345!#
