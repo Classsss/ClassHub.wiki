@@ -10,7 +10,18 @@ https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-d
 
 ![image](https://github.com/Classsss/ClassHub/assets/37506142/ef8e30b3-9ff3-4a34-b3bd-6330dd7c4224)
 
-## 코드 추가
+## Azure Blob Storage의 구조
+![image](https://github.com/Classsss/ClassHub/assets/37506142/5cee2451-49f5-4938-8de3-9a8dd73b4c10)
+1. 파일 하나하나가 Blob이라는 단위로 불린다.
+2. Blob은 Container에 의해서 분류된다. (강의 컨테이너, 강의자료 컨테이너)
+3. Container는 Storage Account에 속해있다.
+
+**각각의 요소가 .NET에선 어떻게 불리는가?**
+* The storage account <-> BlobServiceClient
+* A container in the storage account <-> BlobContainerClient
+* A blob in the container <-> BlobClient
+
+## Azure Storage Account를 불러오는 코드 추가
 주의 : Visual Studio 에 로그인 한 계정이 Azure 상에서 권한 부여가 되어있어야 함.
 ```cs
 using Azure.Identity;
@@ -25,17 +36,6 @@ var blobServiceClient = new BlobServiceClient(
 ![image](https://github.com/Classsss/ClassHub/assets/37506142/537a06c0-0a42-4158-ba84-49e6e0c07a42)
 
 아래 Blob Storage 관련 작업 수행 시 인증 오류가 뜨면 위 사진과 같이 자격 증명을 갱신 할 것
-
-## Azure Blob Storage의 구조
-![image](https://github.com/Classsss/ClassHub/assets/37506142/5cee2451-49f5-4938-8de3-9a8dd73b4c10)
-1. 파일 하나하나가 Blob이라는 단위로 불린다.
-2. Blob은 Container에 의해서 분류된다. (강의 컨테이너, 강의자료 컨테이너)
-3. Container는 Storage Account에 속해있다.
-
-**각각의 요소가 .NET에선 어떻게 불리는가?**
-* The storage account <-> BlobServiceClient
-* A container in the storage account <-> BlobContainerClient
-* A blob in the container <-> BlobClient
 
 ## Create a container
 ```cs
