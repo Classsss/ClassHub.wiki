@@ -22,7 +22,7 @@ https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-d
 * A blob in the container <-> BlobClient
 
 ## Azure Storage Account를 불러오는 코드 추가
-주의 : Visual Studio 에 로그인 한 계정이 Azure 상에서 권한 부여가 되어있어야 함.
+주의 : Visual Studio 에 로그인 한 계정이 Azure 상에서 권한 부여가 되어있어야 함. (문의 바람)
 ```cs
 using Azure.Identity;
 using Azure.Storage.Blobs;
