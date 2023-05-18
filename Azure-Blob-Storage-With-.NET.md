@@ -39,10 +39,6 @@ var blobServiceClient = new BlobServiceClient(
 
 ## Create a container
 ```cs
-var blobServiceClient = new BlobServiceClient(
-        new Uri("https://classhubfilestorage.blob.core.windows.net"),
-        new DefaultAzureCredential());
-
 // Create a unique name for the container
 // 고유한 컨테이너 이름 생성
 string containerName = "byungmeo" + Guid.NewGuid().ToString();
@@ -56,6 +52,7 @@ BlobContainerClient containerClient = await blobServiceClient.CreateBlobContaine
 ## Upload a blob to a container
 ```cs
 // Create a local file in the ./data/ directory for uploading and downloading
+// 로컬에 임의의 파일 생성
 string localPath = "data";
 Directory.CreateDirectory(localPath);
 string fileName = "quickstart" + Guid.NewGuid().ToString() + ".txt";
@@ -65,10 +62,12 @@ string localFilePath = Path.Combine(localPath, fileName);
 await File.WriteAllTextAsync(localFilePath, "Hello, World!");
 
 // Get a reference to a blob
+// Blob 컨테이너로부터 filename에 해당하는 Blob의 참조를 가져옴
 BlobClient blobClient = containerClient.GetBlobClient(fileName);
 
 Console.WriteLine("Uploading to Blob storage as blob:\n\t {0}\n", blobClient.Uri);
 
 // Upload data from the local file
+// 로컬에 있는 파일을 Blob에 업로드
 await blobClient.UploadAsync(localFilePath, true);
 ```
