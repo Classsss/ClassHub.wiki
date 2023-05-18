@@ -22,6 +22,9 @@ var blobServiceClient = new BlobServiceClient(
                 new DefaultAzureCredential()
 );
 ```
+![image](https://github.com/Classsss/ClassHub/assets/37506142/537a06c0-0a42-4158-ba84-49e6e0c07a42)
+
+아래 Blob Storage 관련 작업 수행 시 인증 오류가 뜨면 위 사진과 같이 자격 증명을 갱신 할 것
 
 ## Azure Blob Storage의 구조
 ![image](https://github.com/Classsss/ClassHub/assets/37506142/5cee2451-49f5-4938-8de3-9a8dd73b4c10)
@@ -42,9 +45,10 @@ var blobServiceClient = new BlobServiceClient(
 
 // Create a unique name for the container
 // 고유한 컨테이너 이름 생성
-string containerName = "quickstartblobs" + Guid.NewGuid().ToString();
+string containerName = "byungmeo" + Guid.NewGuid().ToString();
 
 // Create the container and return a container client object
 // 컨테이너를 생성함과 동시에 컨테이너 객체를 반환받음
 BlobContainerClient containerClient = await blobServiceClient.CreateBlobContainerAsync(containerName);
 ```
+![image](https://github.com/Classsss/ClassHub/assets/37506142/637c0fc9-f8e7-4667-93b4-274659c59e43)
