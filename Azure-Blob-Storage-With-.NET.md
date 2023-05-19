@@ -2,14 +2,14 @@ https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-d
 
 # 세팅
 ## Nuget Package 설치
-`Azure.Storage.Blobs` : BlobStorage 작업에 필요한 패키지
-
-`Azure.Identity` : 로컬에서 Azure에 접근하기 위해 필요한 인증 관련 패키지
-
-`Azure.Security.KeyVault.Secrets` : StorageKey 등 중요한 비밀 키들을 저장하는 저장소에 접근하기 위해 필요한 패키지
-
-서버 측에서만 필요할 것으로 예상이 되어 ClassHub.Server에 설치
-
+`Azure.Storage.Blobs` : BlobStorage 작업에 필요한 패키지  
+  
+`Azure.Identity` : 로컬에서 Azure에 접근하기 위해 필요한 인증 관련 패키지  
+  
+`Azure.Security.KeyVault.Secrets` : StorageKey 등 중요한 비밀 키들을 저장하는 저장소에 접근하기 위해 필요한 패키지  
+  
+서버 측에서만 필요할 것으로 예상이 되어 ClassHub.Server에 설치  
+  
 ![image](https://github.com/Classsss/ClassHub/assets/37506142/ef8e30b3-9ff3-4a34-b3bd-6330dd7c4224)
 
 ## Azure Blob Storage의 구조
