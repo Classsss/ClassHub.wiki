@@ -1,10 +1,12 @@
 https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet?tabs=visual-studio%2Cmanaged-identity%2Croles-azure-portal%2Csign-in-azure-cli%2Cidentity-visual-studio
 
 # 세팅
-## Nuget Packaage 설치
-`Azure.Storage.Blobs`
+## Nuget Package 설치
+`Azure.Storage.Blobs` : BlobStorage 작업에 필요한 패키지
 
-`Azure.Identity`
+`Azure.Identity` : 로컬에서 Azure에 접근하기 위해 필요한 인증 관련 패키지
+
+`Azure.Security.KeyVault.Secrets` : StorageKey 등 중요한 비밀 키들을 저장하는 저장소에 접근하기 위해 필요한 패키지
 
 서버 측에서만 필요할 것으로 예상이 되어 ClassHub.Server에 설치
 
@@ -62,7 +64,7 @@ string localFilePath = Path.Combine(localPath, fileName);
 await File.WriteAllTextAsync(localFilePath, "Hello, World!");
 
 // Get a reference to a blob
-// Blob 컨테이너로부터 filename에 해당하는 Blob의 참조를 가져옴
+// Blob 컨테이너로부터 filename에 해당하는 Blob의 참조를 가져옴 (빈 껍데기일 것이다)
 BlobClient blobClient = containerClient.GetBlobClient(fileName);
 
 Console.WriteLine("Uploading to Blob storage as blob:\n\t {0}\n", blobClient.Uri);
@@ -70,4 +72,98 @@ Console.WriteLine("Uploading to Blob storage as blob:\n\t {0}\n", blobClient.Uri
 // Upload data from the local file
 // 로컬에 있는 파일을 Blob에 업로드
 await blobClient.UploadAsync(localFilePath, true);
+```
+
+## List blobs in a container
+```cs
+// List all blobs in the container
+await foreach (BlobItem blobItem in containerClient.GetBlobsAsync()) {
+    Console.WriteLine(blobItem.Name);
+}
+```
+
+## Download a blob
+Blob을 로컬에 다운로드 받는 것인데,
+아마 우리 프로젝트에선 필요 없을 것이다
+```cs
+// 로컬(ClassHub Web Server를 구동 중인 컴퓨터) 바탕화면의 경로를 알아냄
+string downloadFilePath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop) + "/DOWNLOADED.txt";
+await Console.Out.WriteLineAsync($"\nDownloading blob to\n\t{downloadFilePath}");
+
+// 다운로드 후 응답을 확인 (200번대면 다운로드가 잘 되었다는 뜻)
+var response = await blobClient1.DownloadToAsync(downloadFilePath);
+await Console.Out.WriteLineAsync($"\tResponse Status: {response.Status}\n");
+```
+
+## Delete a blob
+```cs
+await Console.Out.WriteLineAsync("Deleting blob...");
+response = await blobClient1.DeleteAsync();
+await Console.Out.WriteLineAsync($"\tResponse Status: {response.Status}\n");
+```
+
+## Delete a container
+```cs
+// Container를 삭제하면 내부 blob도 함께 정리된다.
+await Console.Out.WriteLineAsync("Deleting blob container...");
+response = await containerClient.DeleteAsync();
+await Console.Out.WriteLineAsync($"\tResponse Status: {response.Status}\n");
+```
+
+## Generage SAS Uri
+SAS Uri란 쉽게 말하자면 파일 다운로드 링크 같은 것  
+하지만, 절대적인 것이 아니고, 유효 기간이 있는 링크이다.  
+링크 유효 기간을 설정 후 해당 기간이 지나면 다운로드 링크가 무효화 되는 개념  
+  
+SAS Uri를 생성하기 위해서는 Blob Storage의 Account Key(일종의 만능 키)가 필요하다.  
+이러한 만능 키를 코드에 노출 시키면 보안에 취약하기 때문에  
+비밀 키를 Azure Key Vault 라는 곳에 저장 후 불러오게 된다.  
+  
+Azure Key Vault에 접근하기 위해서는 BlobServiceClinet를 불러왔던 때와 마찬가지로  
+Visual Studio에 로그인 되어있는 계정을 보고 접근 권한이 있는지 확인 후 비밀 키를 건네준다.  
+(클라우드에 배포된 우리 앱에서는 다르게 동작하는데 어쨋든 될 것이다)  
+```cs
+await Console.Out.WriteLineAsync("Load Secret Key...");
+
+// Key Vault 인스턴스를 받아온다. (인증은 로컬 기준으로 Visual Studio 계정을 보고 이루어진다)
+string keyVaultUrl = "https://azureblobsecret.vault.azure.net/";
+var secretClient = new SecretClient(vaultUri: new Uri(keyVaultUrl), credential: new DefaultAzureCredential());
+
+// Key Vault에 저장된 비밀 키 인스터스를 받아온다.
+string secretName = "StorageAccountKey";
+KeyVaultSecret secret = secretClient.GetSecret(secretName);
+
+// 비밀 키 인스턴스로부터 Value를 뽑아낸다 (Storage Account Key, 만능 키)
+// 예시로써 비밀 키를 출력하도록 하였지만 절대 이 Key를 외부에 노출해서는 안된다.
+var storageAccountKey = secret.Value;
+await Console.Out.WriteLineAsync($"\tstorageAccountKey: {storageAccountKey}\n");
+
+// SAS Uri를 생성하기 위해 필요한 SAS Token이 필요하다.
+// SAS Token에는 생성되는 SAS Uri의 유효기간 등 다양한 정보가 담긴다.
+// SAS Token 생성을 위한 Builder를 선언한다.
+await Console.Out.WriteLineAsync($"Generating SAS Uri...");
+BlobSasBuilder sasBuilder = new BlobSasBuilder() {
+    BlobContainerName = containerClient.Name,
+    BlobName = blobClient1.Name,
+    Resource = "b", // 공유 리소스를 뜻함 (공식 문서 참고)
+    StartsOn = DateTime.UtcNow, // 시작 날짜는 현재
+    ExpiresOn = DateTime.UtcNow.AddHours(1) // 종료 날짜는 1시간 뒤
+};
+
+// SAS Token에는 읽기, 쓰기 등 다양한 권한을 부여할 수 있다.
+// 읽기(다운로드) 권한만 부여 해주도록 하자.
+sasBuilder.SetPermissions(BlobSasPermissions.Read);
+
+// 앞서 선언한 Builder를 통해 SAS Token을 생성한다.
+// 이 때 필요한 정보가 Account Name과 Account Key다. 이는 철저히 보호되어야 함을 유의
+string sasToken = sasBuilder.ToSasQueryParameters(new StorageSharedKeyCredential(containerClient.AccountName, storageAccountKey)).ToString();
+
+// 각 Blob에는 고유한 Uri가 있는데, Query String으로 SAS Token을 주면 다운로드 가능한 SAS Uri가 된다.
+UriBuilder sasUri = new UriBuilder(blobClient1.Uri) {
+    Query = sasToken
+};
+
+// 이제 이 downloadLink를 ClassHub Web Client측에 넘겨 다운로드 되도록 유도하면 된다.
+string downloadLink = sasUri.ToString();
+await Console.Out.WriteLineAsync($"\tSAS Uri: {downloadLink}\n");
 ```
